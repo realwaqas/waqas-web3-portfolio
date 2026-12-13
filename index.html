@@ -14,6 +14,11 @@
   .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15); }
   .nav-blur { backdrop-filter: blur(12px); }
   #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .video-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; }
+  .video-modal.active { display: flex; }
+  .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.4); border-radius: 1rem; cursor: pointer; transition: background 0.3s; }
+  .play-overlay:hover { background: rgba(0,0,0,0.6); }
+  .play-btn { width: 70px; height: 70px; background: rgba(0,212,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; }
 </style>
 </head>
 <body class="bg-gray-950 text-gray-100">
@@ -75,36 +80,77 @@
 <section id="videos" class="py-24 px-6">
   <div class="max-w-7xl mx-auto">
     <h2 class="text-4xl font-bold text-center mb-4 gradient-text">Featured Face Cam Videos</h2>
-    <p class="text-center text-gray-400 mb-12">Research-led explainers with face cam</p>
+    <p class="text-center text-gray-400 mb-12">Click play to watch directly here — no need to leave the site</p>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
-        <h3 class="text-xl font-semibold mb-3">XOX DEX Investment Analysis</h3>
-        <p class="text-gray-400 text-sm mb-4">Breakdown of Hang Feng's proposed investment in XOX Technology.</p>
-        <a href="https://x.com/OnchainLegend/status/2129959255814144363" target="_blank" class="text-cyan-400 hover:underline">Watch on X →</a>
+      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
+        <div class="relative aspect-video bg-gray-800">
+          <div class="play-overlay" data-video="https://video.twimg.com/amplify_video/2129958953283174400/vid/avc1/1280x720/0rDUb_wtu1EnHkPW.mp4" data-title="XOX DEX Investment Analysis">
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">XOX DEX Investment Analysis</h3>
+          <p class="text-gray-400 text-sm">Breakdown of Hang Feng's proposed investment in XOX Technology.</p>
+        </div>
       </div>
-      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
-        <h3 class="text-xl font-semibold mb-3">Grvt Stable Funding Perps</h3>
-        <p class="text-gray-400 text-sm mb-4">Exploring gold trading with 0% fees and TradFi liquidity.</p>
-        <a href="https://x.com/OnchainLegend/status/2127101106287505488" target="_blank" class="text-cyan-400 hover:underline">Watch on X →</a>
+      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
+        <div class="relative aspect-video bg-gray-800">
+          <div class="play-overlay" data-video="https://video.twimg.com/amplify_video/2127100489108230144/vid/avc1/1280x720/YjwzpmkOMmzNQsJH.mp4" data-title="Grvt Stable Funding Perps">
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">Grvt Stable Funding Perps</h3>
+          <p class="text-gray-400 text-sm">Exploring gold trading with 0% fees and TradFi liquidity.</p>
+        </div>
       </div>
-      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
-        <h3 class="text-xl font-semibold mb-3">RNT Lend Yields</h3>
-        <p class="text-gray-400 text-sm mb-4">High APY stablecoin lending powered by Aave V3 and RWA collateral.</p>
-        <a href="https://x.com/OnchainLegend/status/2126391419577548870" target="_blank" class="text-cyan-400 hover:underline">Watch on X →</a>
+      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
+        <div class="relative aspect-video bg-gray-800">
+          <div class="play-overlay" data-video="https://video.twimg.com/amplify_video/2126391239138529280/vid/avc1/1920x1080/QEFr6voq-woeTDwj.mp4" data-title="RNT Lend Yields">
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">RNT Lend Yields</h3>
+          <p class="text-gray-400 text-sm">High APY stablecoin lending powered by Aave V3 and RWA collateral.</p>
+        </div>
       </div>
-      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
-        <h3 class="text-xl font-semibold mb-3">LightchainAI Hands-on</h3>
-        <p class="text-gray-400 text-sm mb-4">Independent operators serving open AI models.</p>
-        <a href="https://x.com/OnchainLegend/status/2124093627928567846" target="_blank" class="text-cyan-400 hover:underline">Watch on X →</a>
+      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
+        <div class="relative aspect-video bg-gray-800">
+          <div class="play-overlay" data-video="https://video.twimg.com/amplify_video/2124092989966630912/vid/avc1/1280x720/91kEh_tjSA5sqpyI.mp4" data-title="LightchainAI Hands-on">
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">LightchainAI Hands-on</h3>
+          <p class="text-gray-400 text-sm">Independent operators serving open AI models.</p>
+        </div>
       </div>
-      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-6">
-        <h3 class="text-xl font-semibold mb-3">RNT Protocol Ecosystem</h3>
-        <p class="text-gray-400 text-sm mb-4">How tokenized real estate connects with DeFi.</p>
-        <a href="https://x.com/OnchainLegend/status/2123359870388973857" target="_blank" class="text-cyan-400 hover:underline">Watch on X →</a>
+      <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
+        <div class="relative aspect-video bg-gray-800">
+          <div class="play-overlay" data-video="https://video.twimg.com/amplify_video/2123358886195605505/vid/avc1/1920x1080/Uz8C3jjTeJD4V3ui.mp4" data-title="RNT Protocol Ecosystem">
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">RNT Protocol Ecosystem</h3>
+          <p class="text-gray-400 text-sm">How tokenized real estate connects with DeFi.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Video Modal -->
+<div id="videoModal" class="video-modal">
+  <div class="relative w-full max-w-5xl mx-4">
+    <button id="closeModal" class="absolute -top-12 right-0 text-white text-3xl hover:text-cyan-400">&times;</button>
+    <video id="modalVideo" controls class="w-full rounded-xl" preload="metadata">
+      Your browser does not support the video tag.
+    </video>
+    <p id="modalTitle" class="text-white text-center mt-4 text-lg font-semibold"></p>
+  </div>
+</div>
 
 <!-- Long Content -->
 <section id="content" class="py-24 px-6 bg-gray-900/50">
@@ -210,7 +256,7 @@
 </footer>
 
 <script>
-// Simple particle animation
+// Particle animation
 const canvas = document.getElementById('particles');
 const ctx = canvas.getContext('2d');
 canvas.width = window.innerWidth;
@@ -243,7 +289,37 @@ window.addEventListener('resize', () => {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 });
+
+// Video Modal
+const modal = document.getElementById('videoModal');
+const modalVideo = document.getElementById('modalVideo');
+const modalTitle = document.getElementById('modalTitle');
+const closeModal = document.getElementById('closeModal');
+
+document.querySelectorAll('.play-overlay').forEach(overlay => {
+  overlay.addEventListener('click', () => {
+    const src = overlay.dataset.video;
+    const title = overlay.dataset.title;
+    modalVideo.src = src;
+    modalTitle.textContent = title;
+    modal.classList.add('active');
+    modalVideo.play();
+  });
+});
+
+closeModal.addEventListener('click', () => {
+  modal.classList.remove('active');
+  modalVideo.pause();
+  modalVideo.src = '';
+});
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    modal.classList.remove('active');
+    modalVideo.pause();
+    modalVideo.src = '';
+  }
+});
 </script>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>
